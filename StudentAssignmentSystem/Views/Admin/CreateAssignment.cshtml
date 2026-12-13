@@ -1,0 +1,42 @@
+@model OgrenciOdevSistemi.Models.Assignment
+
+@{
+    ViewBag.Title = "Yeni Atama Yap";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card" style="max-width: 800px; margin: 0 auto;">
+    <h2 style="margin-top:0;">@ViewBag.StudentName için Atama Oluştur</h2>
+    
+    @using (Html.BeginForm()) 
+    {
+        @Html.AntiForgeryToken()
+        @Html.Hidden("StudentId", (int)ViewBag.StudentId)
+        
+        <div style="margin-bottom:1.5rem;">
+            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Başlık</label>
+            @Html.TextBoxFor(model => model.Title, new { @class = "form-control", style="width:100%; padding:0.8rem; border:1px solid #ddd; border-radius:8px;", required="required" })
+        </div>
+
+        <div style="margin-bottom:1.5rem;">
+            <label style="display:block; margin-bottom:0.5rem; font-weight:500;">İçerik</label>
+            @Html.TextAreaFor(model => model.Content, new { @class = "form-control", style="width:100%; padding:0.8rem; border:1px solid #ddd; border-radius:8px; min-height:100px;", required="required" })
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem; margin-bottom:1.5rem;">
+            <div>
+                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Tür</label>
+                @Html.DropDownListFor(model => model.Type, new SelectList(new[] { "Odev", "Proje", "Sinav" }), new { @class = "form-control", style="width:100%; padding:0.8rem; border:1px solid #ddd; border-radius:8px;" })
+            </div>
+            <div>
+                <label style="display:block; margin-bottom:0.5rem; font-weight:500;">Son Teslim Tarihi</label>
+                <input type="date" name="Deadline" class="form-control" style="width:100%; padding:0.8rem; border:1px solid #ddd; border-radius:8px;" required />
+            </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:1rem;">
+            <a href="/Admin/Index" class="btn" style="background:#E5E7EB; color:#374151;">İptal</a>
+            <button type="submit" class="btn btn-primary">Atamayı Kaydet</button>
+        </div>
+    }
+</div>

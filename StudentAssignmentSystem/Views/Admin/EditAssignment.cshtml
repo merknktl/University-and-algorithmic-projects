@@ -1,0 +1,61 @@
+@model OgrenciOdevSistemi.Models.Assignment
+@{
+    ViewBag.Title = "Ödevi Düzenle";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card" style="max-width:800px; margin:0 auto;">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2rem;">
+        <h2 style="margin:0;">Ödevi Düzenle</h2>
+        <a href="/Admin/Assignments" class="btn" style="background:#F3F4F6; color:#4B5563;">
+            <i class="fas fa-arrow-left"></i> Listeye Dön
+        </a>
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.Id)
+        
+        <!-- We keep the student ID but don't allow changing it here easily unless we want to, 
+             for now assume we only edit the task details -->
+        @Html.HiddenFor(m => m.StudentId) 
+
+        <div style="margin-bottom:1.5rem;">
+            <label style="display:block; font-weight:600; margin-bottom:0.5rem; color:#374151;">Başlık</label>
+            @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "form-control", style = "width:100%; padding:0.75rem; border-radius:8px; border:1px solid #D1D5DB;", placeholder = "Örn: Web Programlama Vize Projesi" } })
+            @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger", style = "color:red; font-size:0.85rem;" })
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem; margin-bottom:1.5rem;">
+            <div>
+                <label style="display:block; font-weight:600; margin-bottom:0.5rem; color:#374151;">Tür</label>
+                @Html.DropDownListFor(model => model.Type, new List<SelectListItem>
+                {
+                    new SelectListItem { Text = "Ödev", Value = "Odev" },
+                    new SelectListItem { Text = "Proje", Value = "Proje" },
+                    new SelectListItem { Text = "Sınav", Value = "Sinav" }
+                }, "Seçiniz...", new { style = "width:100%; padding:0.75rem; border-radius:8px; border:1px solid #D1D5DB; background:white;" })
+                @Html.ValidationMessageFor(model => model.Type, "", new { @class = "text-danger", style = "color:red; font-size:0.85rem;" })
+            </div>
+
+            <div>
+                <label style="display:block; font-weight:600; margin-bottom:0.5rem; color:#374151;">Son Teslim Tarihi</label>
+                @Html.EditorFor(model => model.Deadline, new { htmlAttributes = new { @class = "form-control", type = "date", style = "width:100%; padding:0.75rem; border-radius:8px; border:1px solid #D1D5DB;" } })
+                @Html.ValidationMessageFor(model => model.Deadline, "", new { @class = "text-danger", style = "color:red; font-size:0.85rem;" })
+            </div>
+        </div>
+
+        <div style="margin-bottom:2rem;">
+            <label style="display:block; font-weight:600; margin-bottom:0.5rem; color:#374151;">İçerik / Açıklama</label>
+            @Html.TextAreaFor(model => model.Content, new { rows = 5, style = "width:100%; padding:0.75rem; border-radius:8px; border:1px solid #D1D5DB; font-family:inherit;", placeholder = "Ödev detaylarını buraya giriniz..." })
+            @Html.ValidationMessageFor(model => model.Content, "", new { @class = "text-danger", style = "color:red; font-size:0.85rem;" })
+        </div>
+
+        <div style="text-align:right;">
+            <button type="submit" class="btn btn-primary" style="padding-left:2rem; padding-right:2rem;">
+                <i class="fas fa-save"></i> Değişiklikleri Kaydet
+            </button>
+        </div>
+    }
+</div>

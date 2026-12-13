@@ -1,0 +1,89 @@
+@model IEnumerable<OgrenciOdevSistemi.Models.Assignment>
+@{
+    ViewBag.Title = "Verilen Ödevler";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div style="background:#D1FAE5; color:#065F46; padding:1rem; border-radius:8px; margin-bottom:1rem;">
+        @TempData["Success"]
+    </div>
+}
+
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+        <h2 style="margin:0;">Tüm Atamalar</h2>
+        <a href="/Admin/Index" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus"></i> Yeni Atama Yap
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <p style="color:#6B7280; text-align:center;">Henüz verilmiş bir ödev/proje bulunmuyor.</p>
+    }
+    else
+    {
+        <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse;">
+                <thead>
+                    <tr style="border-bottom:2px solid #F3F4F6; text-align:left;">
+                        <th style="padding:1rem;">Öğrenci</th>
+                        <th style="padding:1rem;">Başlık</th>
+                        <th style="padding:1rem;">Tür</th>
+                        <th style="padding:1rem;">Bitiş Tarihi</th>
+                        <th style="padding:1rem;">Durum</th>
+                        <th style="padding:1rem; text-align:right;">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr style="border-bottom:1px solid #F3F4F6;">
+                           <td style="padding:1rem;">
+                               <div style="display:flex; align-items:center; gap:0.5rem;">
+                                   <div style="width:30px; height:30px; background:#E5E7EB; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.8rem;">
+                                       <i class="fas fa-user"></i>
+                                   </div>
+                                   <div>
+                                       <div style="font-weight:600;">@item.Student.Name @item.Student.Surname</div>
+                                       <div style="font-size:0.75rem; color:#6B7280;">No: @item.Student.Id</div>
+                                   </div>
+                               </div>
+                           </td>
+                           <td style="padding:1rem;">@item.Title</td>
+                           <td style="padding:1rem;">
+                               <span class="assignment-badge type-@item.Type">@item.Type</span>
+                           </td>
+                           <td style="padding:1rem;">
+                               <div style="display:flex; align-items:center; gap:0.5rem;">
+                                   <i class="far fa-calendar-alt" style="color:#9CA3AF;"></i>
+                                   <span>@item.Deadline.ToString("dd.MM.yyyy")</span>
+                               </div>
+                           </td>
+                           <td style="padding:1rem;">
+                               @if (item.IsCompleted)
+                               {
+                                   <span style="color:#10B981; font-weight:600;"><i class="fas fa-check-circle"></i> Tamamlandı</span>
+                               }
+                               else
+                               {
+                                   <span style="color:#F59E0B; font-weight:600;"><i class="fas fa-clock"></i> Bekliyor</span>
+                               }
+                           </td>
+                           <td style="padding:1rem; text-align:right;">
+                               <a href="/Admin/EditAssignment/@item.Id" class="btn btn-primary btn-sm" style="background:#3B82F6; margin-right:0.5rem;">
+                                   <i class="fas fa-edit"></i>
+                               </a>
+                               <a href="/Admin/DeleteAssignment/@item.Id" class="btn btn-danger btn-sm" onclick="return confirm('Bu ödevi silmek istediğinize emin misiniz?');">
+                                   <i class="fas fa-trash"></i>
+                               </a>
+                           </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
